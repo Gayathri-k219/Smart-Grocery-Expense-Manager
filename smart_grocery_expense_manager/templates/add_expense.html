@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Add purchase · SmartBasket{% endblock %}{% block page_heading %}Add grocery purchase{% endblock %}
+{% block content %}<div class="page-intro"><div><h2>Add a purchase</h2><p>Record the details of your grocery shopping.</p></div><a href="{{ url_for('expenses') }}" class="btn btn-light border"><i class="bi bi-arrow-left me-2"></i>Back to expenses</a></div>
+<div class="form-panel"><form method="post"><div class="form-section-title"><i class="bi bi-basket2"></i><div><strong>Purchase details</strong><small>Fields marked with * are required.</small></div></div><div class="row g-3 mt-2">
+<div class="col-md-6"><label class="form-label">Item name *</label><input class="form-control" name="item_name" placeholder="e.g. Basmati rice" required></div>
+<div class="col-md-6"><label class="form-label">Category *</label><select class="form-select" name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Quantity *</label><input class="form-control" type="number" name="quantity" min="0.01" step="0.01" value="1" required></div>
+<div class="col-md-4"><label class="form-label">Unit</label><select class="form-select" name="unit"><option>item</option><option>kg</option><option>g</option><option>litre</option><option>packet</option><option>dozen</option></select></div>
+<div class="col-md-4"><label class="form-label">Total price (₹) *</label><input class="form-control" type="number" name="amount" min="0" step="0.01" placeholder="0.00" required></div>
+<div class="col-md-6"><label class="form-label">Purchase date *</label><input class="form-control" type="date" name="purchase_date" value="{{ today }}" required></div>
+<div class="col-md-6"><label class="form-label">Shop name</label><input class="form-control" name="shop_name" placeholder="e.g. Local supermarket"></div>
+<div class="col-12"><label class="form-label">Notes</label><textarea class="form-control" name="notes" rows="3" placeholder="Optional notes..."></textarea></div>
+</div><div class="form-actions"><a href="{{ url_for('expenses') }}" class="btn btn-light border">Cancel</a><button class="btn btn-primary px-4"><i class="bi bi-check2 me-2"></i>Save purchase</button></div></form></div>{% endblock %}

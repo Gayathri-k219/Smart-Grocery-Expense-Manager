@@ -1,0 +1,23 @@
+smart_grocery_expense_manager/
+├── app.py
+├── requirements.txt
+├── Procfile
+├── render.yaml
+├── README.md
+├── seed_demo.py
+├── .gitignore
+├── instance/                 # created automatically; contains grocery.db
+├── templates/
+│   ├── base.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── add_expense.html
+│   ├── expenses.html
+│   ├── budget.html
+│   ├── analysis.html
+│   ├── ai_insights.html
+│   └── shopping_list.html
+└── static/
+    ├── css/style.css
+    └── js/app.js
